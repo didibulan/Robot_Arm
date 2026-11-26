@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="7Arm_vision2.0URDF5">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="8.67501825929651E-09 9.03385366513021E-10 0.00630635549940237" rpy="0 0 0" />
+      <mass value="0.0836843293087336" />
+      <inertia ixx="4.19914677784842E-05" ixy="1.03897008457802E-11" ixz="-5.7456869128512E-12" iyy="4.19915427712176E-05" iyz="-5.98335281467433E-13" izz="8.17802126486355E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.498039215686275 0.784313725490196 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link1">
+    <inertial>
+      <origin xyz="-0.015583 0.0035851 0.059014" rpy="0 0 0" />
+      <mass value="0.55587" />
+      <inertia ixx="0.00084897" ixy="-4.8549e-05" ixz="5.183e-05" iyy="0.00092702" iyz="-7.7211e-05" izz="0.00036775" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.94902 0.9098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Link1" type="continuous">
+    <origin xyz="0 0 0.0221" rpy="0 0 -1.5708" />
+    <parent link="base_link" />
+    <child link="Link1" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="0" effort="0" velocity="0" />
+  </joint>
+  <link name="Link2">
+    <inertial>
+      <origin xyz="0.0263993021302 0.0585626565554 0.0144832805899" rpy="0 0 0" />
+      <mass value="0.412892999419" />
+      <inertia ixx="0.00026761" ixy="-2.9167e-09" ixz="-5.7466e-08" iyy="0.00024352" iyz="-6.0417e-05" izz="0.00023025" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.5451 0.61569 0.85882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Link2" type="continuous">
+    <origin xyz="0 0.0248999999999817 0.0984000000000002" rpy="1.57079632679489 0 0" />
+    <parent link="Link1" />
+    <child link="Link2" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="0" effort="0" velocity="0" />
+  </joint>
+  <link name="Link3">
+    <inertial>
+      <origin xyz="0.21886962809 -0.00124771650376 -0.053756221553" rpy="0 0 0" />
+      <mass value="0.367924273651" />
+      <inertia ixx="0.0002708170893" ixy="-6.287384058e-07" ixz="-1.047622299e-06" iyy="0.000283116897" iyz="2.135629116e-05" izz="8.963814506e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.647058823529412 0.854901960784314 0.533333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Link3" type="continuous">
+    <origin xyz="0.000108258221967802 0.289999979793374 0.0279000000145873" rpy="0 1.5707963267949 1.5707963267949" />
+    <parent link="Link2" />
+    <child link="Link3" />
+    <axis xyz="0 -0.000373304207494573 -0.999999930321982" />
+    <limit lower="0" upper="0" effort="0" velocity="0" />
+  </joint>
+  <link name="Link4">
+    <inertial>
+      <origin xyz="0.00103793944946 -0.0346271245093 -0.170874772805" rpy="0 0 0" />
+      <mass value="0.244256708843" />
+      <inertia ixx="0.00012147" ixy="-1.9436e-08" ixz="4.4498e-08" iyy="0.00015802" iyz="2.0932e-05" izz="0.00010222" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link4.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.94902 0.9098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Link4" type="continuous">
+    <origin xyz="0 0 0" rpy="0 -1.5707963267949 -1.5707963267949" />
+    <parent link="Link3" />
+    <child link="Link4" />
+    <axis xyz="0.000372792292351453 0.0523520469167752 -0.998628621765634" />
+    <limit lower="0" upper="0" effort="0" velocity="0" />
+  </joint>
+  <link name="Link5">
+    <inertial>
+      <origin xyz="-0.163908529963 0.505666958046 -0.433126994395" rpy="0 0 0" />
+      <mass value="0.0576611401912" />
+      <inertia ixx="0.0002657509206" ixy="9.188406435e-09" ixz="-9.115292564e-09" iyy="0.0002774374979" iyz="3.157428752e-05" izz="8.732347836e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link5.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.647058823529412 0.854901960784314 0.533333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Link5" type="continuous">
+    <origin xyz="-0.000134763219804934 -0.215240428108416 0.0562588248985489" rpy="1.5707963267949 0 0" />
+    <parent link="Link4" />
+    <child link="Link5" />
+    <axis xyz="-1.95432365918116E-05 0.0523520432689875 -0.998628691348103" />
+    <limit lower="0" upper="0" effort="0" velocity="0" />
+  </joint>
+  <link name="Link6">
+    <inertial>
+      <origin xyz="3.65813779052e-06 -0.0522002856564 0.00271538190876" rpy="0 0 0" />
+      <mass value="0.1236850548" />
+      <inertia ixx="4.713320648e-05" ixy="8.712316801e-09" ixz="3.879732078e-08" iyy="6.243762104e-05" iyz="-3.943156569e-06" izz="4.340769799e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link6.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.647058823529412 0.854901960784314 0.533333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Link6" type="continuous">
+    <origin xyz="0 -0.00019972572435295 -1.04704093868424E-05" rpy="-1.5707963267949 0 0" />
+    <parent link="Link5" />
+    <child link="Link6" />
+    <axis xyz="0.000372792292353284 0.0523520469339713 -0.998628621764733" />
+    <limit lower="0" upper="0" effort="0" velocity="0" />
+  </joint>
+  <link name="Link7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link7.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://7Arm_vision2.0URDF5/meshes/Link7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Link7" type="continuous">
+    <origin xyz="0 -0.0389360485487042 -0.00224145563240433" rpy="1.5707963267949 0 0" />
+    <parent link="Link6" />
+    <child link="Link7" />
+    <axis xyz="0 -0.0523520489244475 0.998628691233055" />
+    <limit lower="0" upper="0" effort="0" velocity="0" />
+  </joint>
+</robot>

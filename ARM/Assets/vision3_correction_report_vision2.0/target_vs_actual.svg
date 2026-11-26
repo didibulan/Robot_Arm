@@ -1,0 +1,461 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#222}.grid{stroke:#ddd;stroke-width:1}.axis{stroke:#444;stroke-width:1.2}.ideal{stroke:#d44;stroke-width:1.5;stroke-dasharray:6 4}.point{fill:#2878b5;fill-opacity:.68}</style>
+<text x="600" y="32" text-anchor="middle" font-size="22" font-weight="bold">Target vs measured position (paired fit samples)</text>
+<text x="235.0" y="90" text-anchor="middle" font-size="17" font-weight="bold">p0: RMSE 0.20 deg</text>
+<line class="grid" x1="100.00" y1="112" x2="100.00" y2="332"/>
+<line class="grid" x1="100" y1="332.00" x2="370" y2="332.00"/>
+<text x="100.00" y="350" text-anchor="middle" font-size="11">-0.89</text>
+<text x="92" y="336.00" text-anchor="end" font-size="11">-0.89</text>
+<line class="grid" x1="167.50" y1="112" x2="167.50" y2="332"/>
+<line class="grid" x1="100" y1="277.00" x2="370" y2="277.00"/>
+<text x="167.50" y="350" text-anchor="middle" font-size="11">-0.45</text>
+<text x="92" y="281.00" text-anchor="end" font-size="11">-0.45</text>
+<line class="grid" x1="235.00" y1="112" x2="235.00" y2="332"/>
+<line class="grid" x1="100" y1="222.00" x2="370" y2="222.00"/>
+<text x="235.00" y="350" text-anchor="middle" font-size="11">0.00</text>
+<text x="92" y="226.00" text-anchor="end" font-size="11">0.00</text>
+<line class="grid" x1="302.50" y1="112" x2="302.50" y2="332"/>
+<line class="grid" x1="100" y1="167.00" x2="370" y2="167.00"/>
+<text x="302.50" y="350" text-anchor="middle" font-size="11">0.45</text>
+<text x="92" y="171.00" text-anchor="end" font-size="11">0.45</text>
+<line class="grid" x1="370.00" y1="112" x2="370.00" y2="332"/>
+<line class="grid" x1="100" y1="112.00" x2="370" y2="112.00"/>
+<text x="370.00" y="350" text-anchor="middle" font-size="11">0.89</text>
+<text x="92" y="116.00" text-anchor="end" font-size="11">0.89</text>
+<line class="axis" x1="100" y1="332" x2="370" y2="332"/>
+<line class="axis" x1="100" y1="112" x2="100" y2="332"/>
+<line class="ideal" x1="100" y1="332" x2="370" y2="112"/>
+<text x="235.0" y="370" text-anchor="middle" font-size="12">Target position (rad)</text>
+<text x="57" y="222.0" text-anchor="middle" font-size="12" transform="rotate(-90 57 222.0)">Measured position (rad)</text>
+<circle class="point" cx="128.12" cy="308.60" r="3.2"/>
+<circle class="point" cx="189.87" cy="258.21" r="3.2"/>
+<circle class="point" cx="251.63" cy="208.61" r="3.2"/>
+<circle class="point" cx="313.38" cy="158.19" r="3.2"/>
+<circle class="point" cx="137.63" cy="300.50" r="3.2"/>
+<circle class="point" cx="199.38" cy="251.01" r="3.2"/>
+<circle class="point" cx="261.13" cy="200.34" r="3.2"/>
+<circle class="point" cx="322.88" cy="150.81" r="3.2"/>
+<circle class="point" cx="147.12" cy="293.20" r="3.2"/>
+<circle class="point" cx="208.87" cy="243.25" r="3.2"/>
+<circle class="point" cx="270.62" cy="193.30" r="3.2"/>
+<circle class="point" cx="332.37" cy="143.58" r="3.2"/>
+<circle class="point" cx="156.62" cy="285.64" r="3.2"/>
+<circle class="point" cx="218.37" cy="235.42" r="3.2"/>
+<circle class="point" cx="280.13" cy="185.58" r="3.2"/>
+<circle class="point" cx="341.88" cy="135.19" r="3.2"/>
+<circle class="point" cx="166.13" cy="277.55" r="3.2"/>
+<circle class="point" cx="227.88" cy="228.06" r="3.2"/>
+<circle class="point" cx="289.63" cy="177.27" r="3.2"/>
+<circle class="point" cx="351.38" cy="127.91" r="3.2"/>
+<circle class="point" cx="175.62" cy="270.19" r="3.2"/>
+<circle class="point" cx="237.37" cy="219.51" r="3.2"/>
+<circle class="point" cx="299.12" cy="170.00" r="3.2"/>
+<circle class="point" cx="123.37" cy="312.82" r="3.2"/>
+<circle class="point" cx="185.12" cy="262.02" r="3.2"/>
+<circle class="point" cx="246.87" cy="212.47" r="3.2"/>
+<circle class="point" cx="308.62" cy="162.57" r="3.2"/>
+<circle class="point" cx="132.88" cy="305.41" r="3.2"/>
+<circle class="point" cx="194.63" cy="254.80" r="3.2"/>
+<circle class="point" cx="256.38" cy="204.27" r="3.2"/>
+<circle class="point" cx="318.13" cy="154.71" r="3.2"/>
+<circle class="point" cx="142.37" cy="296.91" r="3.2"/>
+<circle class="point" cx="204.12" cy="247.46" r="3.2"/>
+<circle class="point" cx="265.88" cy="196.82" r="3.2"/>
+<circle class="point" cx="327.63" cy="147.37" r="3.2"/>
+<circle class="point" cx="151.87" cy="289.53" r="3.2"/>
+<circle class="point" cx="213.62" cy="238.77" r="3.2"/>
+<circle class="point" cx="275.37" cy="188.98" r="3.2"/>
+<circle class="point" cx="337.12" cy="138.86" r="3.2"/>
+<circle class="point" cx="161.38" cy="281.87" r="3.2"/>
+<circle class="point" cx="223.13" cy="231.48" r="3.2"/>
+<circle class="point" cx="284.88" cy="181.66" r="3.2"/>
+<circle class="point" cx="346.63" cy="131.63" r="3.2"/>
+<circle class="point" cx="170.88" cy="273.99" r="3.2"/>
+<circle class="point" cx="232.63" cy="223.63" r="3.2"/>
+<circle class="point" cx="294.38" cy="174.12" r="3.2"/>
+<circle class="point" cx="118.62" cy="316.33" r="3.2"/>
+<circle class="point" cx="180.37" cy="266.27" r="3.2"/>
+<circle class="point" cx="242.12" cy="216.29" r="3.2"/>
+<circle class="point" cx="303.87" cy="166.73" r="3.2"/>
+<text x="615.0" y="90" text-anchor="middle" font-size="17" font-weight="bold">p1: RMSE 0.79 deg</text>
+<line class="grid" x1="480.00" y1="112" x2="480.00" y2="332"/>
+<line class="grid" x1="480" y1="332.00" x2="750" y2="332.00"/>
+<text x="480.00" y="350" text-anchor="middle" font-size="11">-0.45</text>
+<text x="472" y="336.00" text-anchor="end" font-size="11">-0.45</text>
+<line class="grid" x1="547.50" y1="112" x2="547.50" y2="332"/>
+<line class="grid" x1="480" y1="277.00" x2="750" y2="277.00"/>
+<text x="547.50" y="350" text-anchor="middle" font-size="11">-0.22</text>
+<text x="472" y="281.00" text-anchor="end" font-size="11">-0.22</text>
+<line class="grid" x1="615.00" y1="112" x2="615.00" y2="332"/>
+<line class="grid" x1="480" y1="222.00" x2="750" y2="222.00"/>
+<text x="615.00" y="350" text-anchor="middle" font-size="11">0.00</text>
+<text x="472" y="226.00" text-anchor="end" font-size="11">0.00</text>
+<line class="grid" x1="682.50" y1="112" x2="682.50" y2="332"/>
+<line class="grid" x1="480" y1="167.00" x2="750" y2="167.00"/>
+<text x="682.50" y="350" text-anchor="middle" font-size="11">0.22</text>
+<text x="472" y="171.00" text-anchor="end" font-size="11">0.22</text>
+<line class="grid" x1="750.00" y1="112" x2="750.00" y2="332"/>
+<line class="grid" x1="480" y1="112.00" x2="750" y2="112.00"/>
+<text x="750.00" y="350" text-anchor="middle" font-size="11">0.45</text>
+<text x="472" y="116.00" text-anchor="end" font-size="11">0.45</text>
+<line class="axis" x1="480" y1="332" x2="750" y2="332"/>
+<line class="axis" x1="480" y1="112" x2="480" y2="332"/>
+<line class="ideal" x1="480" y1="332" x2="750" y2="112"/>
+<text x="615.0" y="370" text-anchor="middle" font-size="12">Target position (rad)</text>
+<text x="437" y="222.0" text-anchor="middle" font-size="12" transform="rotate(-90 437 222.0)">Measured position (rad)</text>
+<circle class="point" cx="522.36" cy="293.19" r="3.2"/>
+<circle class="point" cx="612.61" cy="224.59" r="3.2"/>
+<circle class="point" cx="702.89" cy="149.80" r="3.2"/>
+<circle class="point" cx="555.63" cy="269.87" r="3.2"/>
+<circle class="point" cx="645.88" cy="204.27" r="3.2"/>
+<circle class="point" cx="498.62" cy="311.96" r="3.2"/>
+<circle class="point" cx="588.87" cy="248.21" r="3.2"/>
+<circle class="point" cx="679.15" cy="170.45" r="3.2"/>
+<circle class="point" cx="531.86" cy="292.57" r="3.2"/>
+<circle class="point" cx="622.14" cy="212.73" r="3.2"/>
+<circle class="point" cx="712.39" cy="147.15" r="3.2"/>
+<circle class="point" cx="565.13" cy="257.22" r="3.2"/>
+<circle class="point" cx="655.38" cy="192.11" r="3.2"/>
+<circle class="point" cx="508.12" cy="303.78" r="3.2"/>
+<circle class="point" cx="598.37" cy="234.99" r="3.2"/>
+<circle class="point" cx="688.64" cy="163.15" r="3.2"/>
+<circle class="point" cx="541.36" cy="280.36" r="3.2"/>
+<circle class="point" cx="631.63" cy="214.02" r="3.2"/>
+<circle class="point" cx="721.88" cy="136.50" r="3.2"/>
+<circle class="point" cx="574.62" cy="258.62" r="3.2"/>
+<circle class="point" cx="664.87" cy="181.79" r="3.2"/>
+<circle class="point" cx="517.61" cy="303.75" r="3.2"/>
+<circle class="point" cx="607.86" cy="227.53" r="3.2"/>
+<circle class="point" cx="698.14" cy="157.56" r="3.2"/>
+<circle class="point" cx="550.85" cy="268.40" r="3.2"/>
+<circle class="point" cx="641.13" cy="202.73" r="3.2"/>
+<circle class="point" cx="731.38" cy="127.71" r="3.2"/>
+<circle class="point" cx="584.12" cy="246.38" r="3.2"/>
+<circle class="point" cx="674.37" cy="172.01" r="3.2"/>
+<circle class="point" cx="527.11" cy="290.75" r="3.2"/>
+<circle class="point" cx="617.39" cy="226.45" r="3.2"/>
+<circle class="point" cx="707.64" cy="148.28" r="3.2"/>
+<circle class="point" cx="560.38" cy="270.68" r="3.2"/>
+<circle class="point" cx="650.63" cy="191.38" r="3.2"/>
+<circle class="point" cx="503.37" cy="314.44" r="3.2"/>
+<circle class="point" cx="593.62" cy="235.11" r="3.2"/>
+<circle class="point" cx="683.90" cy="169.16" r="3.2"/>
+<circle class="point" cx="536.61" cy="280.48" r="3.2"/>
+<circle class="point" cx="626.89" cy="213.30" r="3.2"/>
+<circle class="point" cx="717.13" cy="139.67" r="3.2"/>
+<circle class="point" cx="569.88" cy="257.13" r="3.2"/>
+<circle class="point" cx="660.12" cy="184.92" r="3.2"/>
+<circle class="point" cx="512.87" cy="302.93" r="3.2"/>
+<circle class="point" cx="603.11" cy="236.59" r="3.2"/>
+<circle class="point" cx="693.39" cy="158.56" r="3.2"/>
+<circle class="point" cx="546.10" cy="281.82" r="3.2"/>
+<circle class="point" cx="636.38" cy="202.89" r="3.2"/>
+<circle class="point" cx="726.63" cy="136.52" r="3.2"/>
+<circle class="point" cx="579.37" cy="246.47" r="3.2"/>
+<circle class="point" cx="669.62" cy="180.44" r="3.2"/>
+<text x="995.0" y="90" text-anchor="middle" font-size="17" font-weight="bold">p2: RMSE 0.53 deg</text>
+<line class="grid" x1="860.00" y1="112" x2="860.00" y2="332"/>
+<line class="grid" x1="860" y1="332.00" x2="1130" y2="332.00"/>
+<text x="860.00" y="350" text-anchor="middle" font-size="11">-0.89</text>
+<text x="852" y="336.00" text-anchor="end" font-size="11">-0.89</text>
+<line class="grid" x1="927.50" y1="112" x2="927.50" y2="332"/>
+<line class="grid" x1="860" y1="277.00" x2="1130" y2="277.00"/>
+<text x="927.50" y="350" text-anchor="middle" font-size="11">-0.45</text>
+<text x="852" y="281.00" text-anchor="end" font-size="11">-0.45</text>
+<line class="grid" x1="995.00" y1="112" x2="995.00" y2="332"/>
+<line class="grid" x1="860" y1="222.00" x2="1130" y2="222.00"/>
+<text x="995.00" y="350" text-anchor="middle" font-size="11">0.00</text>
+<text x="852" y="226.00" text-anchor="end" font-size="11">0.00</text>
+<line class="grid" x1="1062.50" y1="112" x2="1062.50" y2="332"/>
+<line class="grid" x1="860" y1="167.00" x2="1130" y2="167.00"/>
+<text x="1062.50" y="350" text-anchor="middle" font-size="11">0.45</text>
+<text x="852" y="171.00" text-anchor="end" font-size="11">0.45</text>
+<line class="grid" x1="1130.00" y1="112" x2="1130.00" y2="332"/>
+<line class="grid" x1="860" y1="112.00" x2="1130" y2="112.00"/>
+<text x="1130.00" y="350" text-anchor="middle" font-size="11">0.89</text>
+<text x="852" y="116.00" text-anchor="end" font-size="11">0.89</text>
+<line class="axis" x1="860" y1="332" x2="1130" y2="332"/>
+<line class="axis" x1="860" y1="112" x2="860" y2="332"/>
+<line class="ideal" x1="860" y1="332" x2="1130" y2="112"/>
+<text x="995.0" y="370" text-anchor="middle" font-size="12">Target position (rad)</text>
+<text x="817" y="222.0" text-anchor="middle" font-size="12" transform="rotate(-90 817 222.0)">Measured position (rad)</text>
+<circle class="point" cx="911.87" cy="289.62" r="3.2"/>
+<circle class="point" cx="1021.13" cy="201.44" r="3.2"/>
+<circle class="point" cx="892.88" cy="305.91" r="3.2"/>
+<circle class="point" cx="1002.12" cy="215.61" r="3.2"/>
+<circle class="point" cx="1111.38" cy="128.51" r="3.2"/>
+<circle class="point" cx="983.13" cy="230.74" r="3.2"/>
+<circle class="point" cx="1092.37" cy="142.81" r="3.2"/>
+<circle class="point" cx="964.12" cy="248.13" r="3.2"/>
+<circle class="point" cx="1073.38" cy="157.25" r="3.2"/>
+<circle class="point" cx="945.12" cy="263.09" r="3.2"/>
+<circle class="point" cx="1054.38" cy="175.95" r="3.2"/>
+<circle class="point" cx="926.13" cy="277.42" r="3.2"/>
+<circle class="point" cx="1035.37" cy="190.55" r="3.2"/>
+<circle class="point" cx="907.12" cy="292.81" r="3.2"/>
+<circle class="point" cx="1016.38" cy="205.35" r="3.2"/>
+<circle class="point" cx="888.12" cy="309.23" r="3.2"/>
+<circle class="point" cx="997.37" cy="219.02" r="3.2"/>
+<circle class="point" cx="1106.63" cy="132.03" r="3.2"/>
+<circle class="point" cx="978.37" cy="237.65" r="3.2"/>
+<circle class="point" cx="1087.63" cy="146.51" r="3.2"/>
+<circle class="point" cx="959.38" cy="251.88" r="3.2"/>
+<circle class="point" cx="1068.62" cy="160.73" r="3.2"/>
+<circle class="point" cx="940.37" cy="266.44" r="3.2"/>
+<circle class="point" cx="1049.63" cy="180.10" r="3.2"/>
+<circle class="point" cx="921.38" cy="281.61" r="3.2"/>
+<circle class="point" cx="1030.62" cy="194.38" r="3.2"/>
+<circle class="point" cx="902.37" cy="298.07" r="3.2"/>
+<circle class="point" cx="1011.63" cy="209.03" r="3.2"/>
+<circle class="point" cx="883.37" cy="313.16" r="3.2"/>
+<circle class="point" cx="992.63" cy="223.15" r="3.2"/>
+<circle class="point" cx="1101.88" cy="135.33" r="3.2"/>
+<circle class="point" cx="973.62" cy="241.14" r="3.2"/>
+<circle class="point" cx="1082.88" cy="149.77" r="3.2"/>
+<circle class="point" cx="954.63" cy="255.56" r="3.2"/>
+<circle class="point" cx="1063.87" cy="164.43" r="3.2"/>
+<circle class="point" cx="935.62" cy="270.67" r="3.2"/>
+<circle class="point" cx="1044.88" cy="183.33" r="3.2"/>
+<circle class="point" cx="916.62" cy="284.86" r="3.2"/>
+<circle class="point" cx="1025.88" cy="197.67" r="3.2"/>
+<circle class="point" cx="897.63" cy="302.14" r="3.2"/>
+<circle class="point" cx="1006.87" cy="212.46" r="3.2"/>
+<circle class="point" cx="878.62" cy="316.70" r="3.2"/>
+<circle class="point" cx="987.88" cy="226.33" r="3.2"/>
+<circle class="point" cx="1097.12" cy="139.19" r="3.2"/>
+<circle class="point" cx="968.87" cy="244.79" r="3.2"/>
+<circle class="point" cx="1078.13" cy="153.64" r="3.2"/>
+<circle class="point" cx="949.87" cy="259.55" r="3.2"/>
+<circle class="point" cx="1059.12" cy="172.73" r="3.2"/>
+<circle class="point" cx="930.88" cy="274.10" r="3.2"/>
+<circle class="point" cx="1040.13" cy="187.27" r="3.2"/>
+<text x="235.0" y="420" text-anchor="middle" font-size="17" font-weight="bold">p3: RMSE 0.61 deg</text>
+<line class="grid" x1="100.00" y1="442" x2="100.00" y2="662"/>
+<line class="grid" x1="100" y1="662.00" x2="370" y2="662.00"/>
+<text x="100.00" y="680" text-anchor="middle" font-size="11">-0.89</text>
+<text x="92" y="666.00" text-anchor="end" font-size="11">-0.89</text>
+<line class="grid" x1="167.50" y1="442" x2="167.50" y2="662"/>
+<line class="grid" x1="100" y1="607.00" x2="370" y2="607.00"/>
+<text x="167.50" y="680" text-anchor="middle" font-size="11">-0.45</text>
+<text x="92" y="611.00" text-anchor="end" font-size="11">-0.45</text>
+<line class="grid" x1="235.00" y1="442" x2="235.00" y2="662"/>
+<line class="grid" x1="100" y1="552.00" x2="370" y2="552.00"/>
+<text x="235.00" y="680" text-anchor="middle" font-size="11">0.00</text>
+<text x="92" y="556.00" text-anchor="end" font-size="11">0.00</text>
+<line class="grid" x1="302.50" y1="442" x2="302.50" y2="662"/>
+<line class="grid" x1="100" y1="497.00" x2="370" y2="497.00"/>
+<text x="302.50" y="680" text-anchor="middle" font-size="11">0.45</text>
+<text x="92" y="501.00" text-anchor="end" font-size="11">0.45</text>
+<line class="grid" x1="370.00" y1="442" x2="370.00" y2="662"/>
+<line class="grid" x1="100" y1="442.00" x2="370" y2="442.00"/>
+<text x="370.00" y="680" text-anchor="middle" font-size="11">0.89</text>
+<text x="92" y="446.00" text-anchor="end" font-size="11">0.89</text>
+<line class="axis" x1="100" y1="662" x2="370" y2="662"/>
+<line class="axis" x1="100" y1="442" x2="100" y2="662"/>
+<line class="ideal" x1="100" y1="662" x2="370" y2="442"/>
+<text x="235.0" y="700" text-anchor="middle" font-size="12">Target position (rad)</text>
+<text x="57" y="552.0" text-anchor="middle" font-size="12" transform="rotate(-90 57 552.0)">Measured position (rad)</text>
+<circle class="point" cx="170.88" cy="605.27" r="3.2"/>
+<circle class="point" cx="308.62" cy="493.82" r="3.2"/>
+<circle class="point" cx="208.87" cy="573.99" r="3.2"/>
+<circle class="point" cx="346.63" cy="462.29" r="3.2"/>
+<circle class="point" cx="246.87" cy="543.51" r="3.2"/>
+<circle class="point" cx="147.12" cy="623.09" r="3.2"/>
+<circle class="point" cx="284.88" cy="513.06" r="3.2"/>
+<circle class="point" cx="185.12" cy="593.20" r="3.2"/>
+<circle class="point" cx="322.88" cy="481.76" r="3.2"/>
+<circle class="point" cx="223.13" cy="562.65" r="3.2"/>
+<circle class="point" cx="123.37" cy="642.81" r="3.2"/>
+<circle class="point" cx="261.13" cy="532.00" r="3.2"/>
+<circle class="point" cx="161.38" cy="612.10" r="3.2"/>
+<circle class="point" cx="299.12" cy="500.73" r="3.2"/>
+<circle class="point" cx="199.38" cy="581.57" r="3.2"/>
+<circle class="point" cx="337.12" cy="471.77" r="3.2"/>
+<circle class="point" cx="237.37" cy="551.24" r="3.2"/>
+<circle class="point" cx="137.63" cy="631.03" r="3.2"/>
+<circle class="point" cx="275.37" cy="520.67" r="3.2"/>
+<circle class="point" cx="175.62" cy="600.50" r="3.2"/>
+<circle class="point" cx="313.38" cy="490.26" r="3.2"/>
+<circle class="point" cx="213.62" cy="570.04" r="3.2"/>
+<circle class="point" cx="351.38" cy="459.50" r="3.2"/>
+<circle class="point" cx="251.63" cy="539.53" r="3.2"/>
+<circle class="point" cx="151.87" cy="619.62" r="3.2"/>
+<circle class="point" cx="289.63" cy="509.19" r="3.2"/>
+<circle class="point" cx="189.87" cy="588.74" r="3.2"/>
+<circle class="point" cx="327.63" cy="477.81" r="3.2"/>
+<circle class="point" cx="227.88" cy="558.83" r="3.2"/>
+<circle class="point" cx="128.12" cy="638.35" r="3.2"/>
+<circle class="point" cx="265.88" cy="528.52" r="3.2"/>
+<circle class="point" cx="166.13" cy="608.30" r="3.2"/>
+<circle class="point" cx="303.87" cy="497.31" r="3.2"/>
+<circle class="point" cx="204.12" cy="578.04" r="3.2"/>
+<circle class="point" cx="341.88" cy="466.72" r="3.2"/>
+<circle class="point" cx="242.12" cy="547.48" r="3.2"/>
+<circle class="point" cx="142.37" cy="627.47" r="3.2"/>
+<circle class="point" cx="280.13" cy="516.52" r="3.2"/>
+<circle class="point" cx="180.37" cy="597.04" r="3.2"/>
+<circle class="point" cx="318.13" cy="487.02" r="3.2"/>
+<circle class="point" cx="218.37" cy="566.57" r="3.2"/>
+<circle class="point" cx="118.62" cy="645.66" r="3.2"/>
+<circle class="point" cx="256.38" cy="535.81" r="3.2"/>
+<circle class="point" cx="156.62" cy="615.69" r="3.2"/>
+<circle class="point" cx="294.38" cy="505.46" r="3.2"/>
+<circle class="point" cx="194.63" cy="584.84" r="3.2"/>
+<circle class="point" cx="332.37" cy="475.03" r="3.2"/>
+<circle class="point" cx="232.63" cy="555.31" r="3.2"/>
+<circle class="point" cx="132.88" cy="634.83" r="3.2"/>
+<circle class="point" cx="270.62" cy="524.57" r="3.2"/>
+<text x="615.0" y="420" text-anchor="middle" font-size="17" font-weight="bold">p4: RMSE 0.60 deg</text>
+<line class="grid" x1="480.00" y1="442" x2="480.00" y2="662"/>
+<line class="grid" x1="480" y1="662.00" x2="750" y2="662.00"/>
+<text x="480.00" y="680" text-anchor="middle" font-size="11">-0.89</text>
+<text x="472" y="666.00" text-anchor="end" font-size="11">-0.89</text>
+<line class="grid" x1="547.50" y1="442" x2="547.50" y2="662"/>
+<line class="grid" x1="480" y1="607.00" x2="750" y2="607.00"/>
+<text x="547.50" y="680" text-anchor="middle" font-size="11">-0.45</text>
+<text x="472" y="611.00" text-anchor="end" font-size="11">-0.45</text>
+<line class="grid" x1="615.00" y1="442" x2="615.00" y2="662"/>
+<line class="grid" x1="480" y1="552.00" x2="750" y2="552.00"/>
+<text x="615.00" y="680" text-anchor="middle" font-size="11">0.00</text>
+<text x="472" y="556.00" text-anchor="end" font-size="11">0.00</text>
+<line class="grid" x1="682.50" y1="442" x2="682.50" y2="662"/>
+<line class="grid" x1="480" y1="497.00" x2="750" y2="497.00"/>
+<text x="682.50" y="680" text-anchor="middle" font-size="11">0.45</text>
+<text x="472" y="501.00" text-anchor="end" font-size="11">0.45</text>
+<line class="grid" x1="750.00" y1="442" x2="750.00" y2="662"/>
+<line class="grid" x1="480" y1="442.00" x2="750" y2="442.00"/>
+<text x="750.00" y="680" text-anchor="middle" font-size="11">0.89</text>
+<text x="472" y="446.00" text-anchor="end" font-size="11">0.89</text>
+<line class="axis" x1="480" y1="662" x2="750" y2="662"/>
+<line class="axis" x1="480" y1="442" x2="480" y2="662"/>
+<line class="ideal" x1="480" y1="662" x2="750" y2="442"/>
+<text x="615.0" y="700" text-anchor="middle" font-size="12">Target position (rad)</text>
+<text x="437" y="552.0" text-anchor="middle" font-size="12" transform="rotate(-90 437 552.0)">Measured position (rad)</text>
+<circle class="point" cx="560.37" cy="595.40" r="3.2"/>
+<circle class="point" cx="707.63" cy="478.44" r="3.2"/>
+<circle class="point" cx="617.37" cy="550.51" r="3.2"/>
+<circle class="point" cx="527.12" cy="623.39" r="3.2"/>
+<circle class="point" cx="674.38" cy="505.77" r="3.2"/>
+<circle class="point" cx="584.12" cy="576.72" r="3.2"/>
+<circle class="point" cx="731.38" cy="458.75" r="3.2"/>
+<circle class="point" cx="641.13" cy="531.23" r="3.2"/>
+<circle class="point" cx="550.88" cy="603.68" r="3.2"/>
+<circle class="point" cx="698.13" cy="486.65" r="3.2"/>
+<circle class="point" cx="607.88" cy="558.14" r="3.2"/>
+<circle class="point" cx="517.63" cy="630.40" r="3.2"/>
+<circle class="point" cx="664.88" cy="513.29" r="3.2"/>
+<circle class="point" cx="574.63" cy="584.65" r="3.2"/>
+<circle class="point" cx="721.88" cy="466.69" r="3.2"/>
+<circle class="point" cx="631.63" cy="539.08" r="3.2"/>
+<circle class="point" cx="541.38" cy="610.95" r="3.2"/>
+<circle class="point" cx="688.62" cy="493.74" r="3.2"/>
+<circle class="point" cx="598.37" cy="566.25" r="3.2"/>
+<circle class="point" cx="508.12" cy="638.76" r="3.2"/>
+<circle class="point" cx="655.37" cy="521.16" r="3.2"/>
+<circle class="point" cx="565.12" cy="592.50" r="3.2"/>
+<circle class="point" cx="712.37" cy="474.41" r="3.2"/>
+<circle class="point" cx="622.12" cy="546.86" r="3.2"/>
+<circle class="point" cx="531.87" cy="618.92" r="3.2"/>
+<circle class="point" cx="679.12" cy="501.51" r="3.2"/>
+<circle class="point" cx="588.87" cy="573.65" r="3.2"/>
+<circle class="point" cx="498.62" cy="646.15" r="3.2"/>
+<circle class="point" cx="645.88" cy="529.15" r="3.2"/>
+<circle class="point" cx="555.62" cy="600.34" r="3.2"/>
+<circle class="point" cx="702.88" cy="482.23" r="3.2"/>
+<circle class="point" cx="612.63" cy="554.48" r="3.2"/>
+<circle class="point" cx="522.37" cy="626.75" r="3.2"/>
+<circle class="point" cx="669.63" cy="509.40" r="3.2"/>
+<circle class="point" cx="579.38" cy="580.77" r="3.2"/>
+<circle class="point" cx="726.63" cy="463.30" r="3.2"/>
+<circle class="point" cx="636.38" cy="534.82" r="3.2"/>
+<circle class="point" cx="546.13" cy="607.42" r="3.2"/>
+<circle class="point" cx="693.38" cy="490.10" r="3.2"/>
+<circle class="point" cx="603.13" cy="562.56" r="3.2"/>
+<circle class="point" cx="512.88" cy="635.03" r="3.2"/>
+<circle class="point" cx="660.13" cy="516.78" r="3.2"/>
+<circle class="point" cx="569.87" cy="588.29" r="3.2"/>
+<circle class="point" cx="717.12" cy="471.09" r="3.2"/>
+<circle class="point" cx="626.87" cy="542.79" r="3.2"/>
+<circle class="point" cx="536.62" cy="615.66" r="3.2"/>
+<circle class="point" cx="683.87" cy="497.51" r="3.2"/>
+<circle class="point" cx="593.62" cy="570.22" r="3.2"/>
+<circle class="point" cx="503.37" cy="642.71" r="3.2"/>
+<circle class="point" cx="650.62" cy="525.01" r="3.2"/>
+<text x="995.0" y="420" text-anchor="middle" font-size="17" font-weight="bold">p5: RMSE 0.55 deg</text>
+<line class="grid" x1="860.00" y1="442" x2="860.00" y2="662"/>
+<line class="grid" x1="860" y1="662.00" x2="1130" y2="662.00"/>
+<text x="860.00" y="680" text-anchor="middle" font-size="11">-0.45</text>
+<text x="852" y="666.00" text-anchor="end" font-size="11">-0.45</text>
+<line class="grid" x1="927.50" y1="442" x2="927.50" y2="662"/>
+<line class="grid" x1="860" y1="607.00" x2="1130" y2="607.00"/>
+<text x="927.50" y="680" text-anchor="middle" font-size="11">-0.22</text>
+<text x="852" y="611.00" text-anchor="end" font-size="11">-0.22</text>
+<line class="grid" x1="995.00" y1="442" x2="995.00" y2="662"/>
+<line class="grid" x1="860" y1="552.00" x2="1130" y2="552.00"/>
+<text x="995.00" y="680" text-anchor="middle" font-size="11">0.00</text>
+<text x="852" y="556.00" text-anchor="end" font-size="11">0.00</text>
+<line class="grid" x1="1062.50" y1="442" x2="1062.50" y2="662"/>
+<line class="grid" x1="860" y1="497.00" x2="1130" y2="497.00"/>
+<text x="1062.50" y="680" text-anchor="middle" font-size="11">0.22</text>
+<text x="852" y="501.00" text-anchor="end" font-size="11">0.22</text>
+<line class="grid" x1="1130.00" y1="442" x2="1130.00" y2="662"/>
+<line class="grid" x1="860" y1="442.00" x2="1130" y2="442.00"/>
+<text x="1130.00" y="680" text-anchor="middle" font-size="11">0.45</text>
+<text x="852" y="446.00" text-anchor="end" font-size="11">0.45</text>
+<line class="axis" x1="860" y1="662" x2="1130" y2="662"/>
+<line class="axis" x1="860" y1="442" x2="860" y2="662"/>
+<line class="ideal" x1="860" y1="662" x2="1130" y2="442"/>
+<text x="995.0" y="700" text-anchor="middle" font-size="12">Target position (rad)</text>
+<text x="817" y="552.0" text-anchor="middle" font-size="12" transform="rotate(-90 817 552.0)">Measured position (rad)</text>
+<circle class="point" cx="959.37" cy="584.54" r="3.2"/>
+<circle class="point" cx="897.61" cy="630.34" r="3.2"/>
+<circle class="point" cx="1073.39" cy="492.61" r="3.2"/>
+<circle class="point" cx="1011.63" cy="537.65" r="3.2"/>
+<circle class="point" cx="949.88" cy="589.01" r="3.2"/>
+<circle class="point" cx="888.12" cy="635.86" r="3.2"/>
+<circle class="point" cx="1063.90" cy="499.03" r="3.2"/>
+<circle class="point" cx="1002.14" cy="547.64" r="3.2"/>
+<circle class="point" cx="940.38" cy="596.89" r="3.2"/>
+<circle class="point" cx="878.62" cy="643.71" r="3.2"/>
+<circle class="point" cx="1054.37" cy="506.32" r="3.2"/>
+<circle class="point" cx="992.61" cy="554.64" r="3.2"/>
+<circle class="point" cx="930.85" cy="601.32" r="3.2"/>
+<circle class="point" cx="1106.63" cy="462.67" r="3.2"/>
+<circle class="point" cx="1044.87" cy="511.17" r="3.2"/>
+<circle class="point" cx="983.11" cy="562.08" r="3.2"/>
+<circle class="point" cx="921.36" cy="610.10" r="3.2"/>
+<circle class="point" cx="1097.13" cy="473.22" r="3.2"/>
+<circle class="point" cx="1035.38" cy="520.88" r="3.2"/>
+<circle class="point" cx="973.62" cy="568.81" r="3.2"/>
+<circle class="point" cx="911.86" cy="617.50" r="3.2"/>
+<circle class="point" cx="1087.64" cy="480.51" r="3.2"/>
+<circle class="point" cx="1025.88" cy="525.92" r="3.2"/>
+<circle class="point" cx="964.12" cy="577.52" r="3.2"/>
+<circle class="point" cx="902.36" cy="623.88" r="3.2"/>
+<circle class="point" cx="1078.14" cy="487.00" r="3.2"/>
+<circle class="point" cx="1016.38" cy="535.48" r="3.2"/>
+<circle class="point" cx="954.62" cy="584.50" r="3.2"/>
+<circle class="point" cx="892.87" cy="632.32" r="3.2"/>
+<circle class="point" cx="1068.64" cy="494.67" r="3.2"/>
+<circle class="point" cx="1006.89" cy="543.01" r="3.2"/>
+<circle class="point" cx="945.13" cy="592.62" r="3.2"/>
+<circle class="point" cx="883.37" cy="641.87" r="3.2"/>
+<circle class="point" cx="1059.15" cy="502.68" r="3.2"/>
+<circle class="point" cx="997.39" cy="551.37" r="3.2"/>
+<circle class="point" cx="935.63" cy="597.18" r="3.2"/>
+<circle class="point" cx="1111.38" cy="461.19" r="3.2"/>
+<circle class="point" cx="1049.62" cy="508.44" r="3.2"/>
+<circle class="point" cx="987.86" cy="558.26" r="3.2"/>
+<circle class="point" cx="926.10" cy="605.51" r="3.2"/>
+<circle class="point" cx="1101.88" cy="467.89" r="3.2"/>
+<circle class="point" cx="1040.12" cy="515.65" r="3.2"/>
+<circle class="point" cx="978.37" cy="566.91" r="3.2"/>
+<circle class="point" cx="916.61" cy="611.46" r="3.2"/>
+<circle class="point" cx="1092.39" cy="474.69" r="3.2"/>
+<circle class="point" cx="1030.63" cy="524.01" r="3.2"/>
+<circle class="point" cx="968.87" cy="573.35" r="3.2"/>
+<circle class="point" cx="907.11" cy="622.59" r="3.2"/>
+<circle class="point" cx="1082.89" cy="484.34" r="3.2"/>
+<circle class="point" cx="1021.13" cy="528.05" r="3.2"/>
+</svg>
