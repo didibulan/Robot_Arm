@@ -31,8 +31,10 @@ static CanInstance_s *fdcan3_instance[FDCAN_MAX_REGISTER_CNT]; // CAN3
 /* fdcan初始化标志 */
 static bool fdcan_init_flag = false;
 /* 接收帧 */
- FDCAN_RxFrame_TypeDef *FDCAN_RxFIFO0Frame;
- FDCAN_RxFrame_TypeDef *FDCAN_RxFIFO1Frame;
+static FDCAN_RxFrame_TypeDef fifo0_frame;
+static FDCAN_RxFrame_TypeDef fifo1_frame;
+static FDCAN_RxFrame_TypeDef *const FDCAN_RxFIFO0Frame = &fifo0_frame;
+static FDCAN_RxFrame_TypeDef *const FDCAN_RxFIFO1Frame = &fifo1_frame;
 
 FDCAN_FilterTypeDef FDCAN_FIFO0_Filter = {
     .IdType = FDCAN_STANDARD_ID,
