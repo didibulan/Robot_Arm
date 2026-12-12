@@ -122,9 +122,9 @@ void trajectory_start(joint_trajectory_t* traj, const float current_rads[JOINTNU
 
     if (traj->mode == TRAJECTORY_ATTITUDE_FIXED)
     {
-        traj->fixed_attitude[0] = current_rads[4];
-        traj->fixed_attitude[1] = current_rads[5];
-        traj->fixed_attitude[2] = current_rads[6];
+        traj->fixed_attitude[0] = current_rads[3];
+        traj->fixed_attitude[1] = current_rads[4];
+        traj->fixed_attitude[2] = current_rads[5];
     }
 
     traj->current_point = 0U;
@@ -148,7 +148,7 @@ static float smooth_step(float t)
     if (t >= 1.f) return 1.f;
     return t * t * (3.f - 2.f * t);
 }
-// tangent待钳位的切线值，delta本次位移，segment_time本段时长
+
 static float clamp_continuous_tangent(float tangent, float delta, float segment_time)
 {
     if (segment_time <= 0.f || fabsf(delta) <= 1.0e-6f) return 0.f;

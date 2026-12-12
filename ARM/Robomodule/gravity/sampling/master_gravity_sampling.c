@@ -39,7 +39,7 @@
 #define SEGMENT_PADDING_TIME_S 0.125f//缓冲时间
 #define SEGMENT_MAX_TIME_S 8.0f
 #define SEGMENT_SPEED_SCALE 1.5f//动作组加速
-#define SAMPLE_Q_FIELD_COUNT 7U
+#define SAMPLE_Q_FIELD_COUNT JOINTNUM
 #define STABLE_ERR_MAX_DEG 3.0f
 #define STABLE_QDOT_MAX_RAD_S 0.5f
 #define STABLE_REQUIRED_TICKS 200U
@@ -48,7 +48,8 @@
 
 /* The seventh URDF link is the tool axis and is intentionally excluded from
  * gravity identification and this self-collision approximation. */
-#define COLLISION_LINK_COUNT 7U /* base_link + Link1..Link6 */
+// 胶囊包覆
+#define COLLISION_LINK_COUNT JOINTNUM /* base_link + Link1..Link5 */
 #define COLLISION_PATH_SAMPLES 24U
 #define COLLISION_MARGIN_M 0.010f
 #define COLLISION_EPSILON 1.0e-8f
@@ -84,7 +85,6 @@ static const collision_capsule_model_t k_collision_model[COLLISION_LINK_COUNT] =
     {{-0.0003f,  0.0012f, -0.1840f}, {-0.0003f,  0.0012f,  0.0285f}, 0.047f}, /* Link3 */
     {{-0.0000f, -0.0157f,  0.0286f}, {-0.0000f, -0.0157f,  0.1043f}, 0.052f}, /* Link4 */
     {{-0.0000f,  0.0095f, -0.1843f}, {-0.0000f,  0.0095f,  0.0302f}, 0.047f}, /* Link5 */
-    {{-0.0000f, -0.0864f,  0.0039f}, {-0.0000f,  0.0189f,  0.0039f}, 0.060f}  /* Link6 */
 };
 
 /* URDF joint origins/axes for Link1..Link6. Link7/tool is excluded. */
@@ -92,27 +92,27 @@ static const collision_vec3_t k_collision_joint_xyz[MASTER_DM_COUNT] = {
     { 0.000000f,  0.000000f,  0.022100f},
     { 0.000000f,  0.024900f,  0.098400f},
     { 0.000108f,  0.290000f,  0.027900f},
+
     { 0.000000f,  0.000000f,  0.000000f},
     {-0.000135f,-0.215240f,  0.056259f},
-    { 0.000000f,-0.000200f,-0.000010f}
 };
 
 static const collision_vec3_t k_collision_joint_rpy[MASTER_DM_COUNT] = {
     { 0.000000f,  0.000000f,-1.570800f},
     { 1.570796f,  0.000000f, 0.000000f},
     { 0.000000f, 1.570796f, 1.570796f},
+
     { 0.000000f,-1.570796f,-1.570796f},
     { 1.570796f, 0.000000f, 0.000000f},
-    {-1.570796f, 0.000000f, 0.000000f}
 };
 
 static const collision_vec3_t k_collision_joint_axis[MASTER_DM_COUNT] = {
     { 0.000000f, 0.000000f, 1.000000f},
     { 0.000000f, 0.000000f, 1.000000f},
     { 0.000000f,-0.000373f,-1.000000f},
+
     { 0.000373f, 0.052352f,-0.998629f},
     {-0.000020f, 0.052352f,-0.998629f},
-    { 0.000373f, 0.052352f,-0.998629f}
 };
 
 static float s_command_rad[JOINTNUM] = {0};
@@ -150,19 +150,19 @@ volatile uint16_t g_master_gravity_sample_start_seq = 0U;
 volatile uint16_t g_master_left_gravity_sample_start_seq = 0U;
 
 static const float k_axis_min_rad[JOINTNUM] = {
-    -PI, -PI/2, -PI, -PI, -PI, -PI/2, -PI,
+    -PI, -PI/2, -PI, -PI, -PI, -PI/2,
 };
 static const float k_axis_max_rad[JOINTNUM] = {
-    PI, PI/2, PI, PI, PI, PI/2, PI,
+    PI, PI/2, PI, PI, PI, PI/2,
 };
 static const float k_axis_physical_min_rad[JOINTNUM] = {
-    -PI, -PI/2, -PI, -PI, -PI, -PI/2, -PI,
+    -PI, -PI/2, -PI, -PI, -PI, -PI/2,
 };
 static const float k_axis_physical_max_rad[JOINTNUM] = {
-    PI, PI/2, PI, PI, PI, PI/2, PI,
+    PI, PI/2, PI, PI, PI, PI/2,
 };
 static const float k_axis_speed_deg_s[JOINTNUM] = {
-    30.f, 15.f, 30.f, 30.f, 30.f, 30.f, 30.f
+    30.f, 15.f, 30.f, 30.f, 30.f, 30.f,
 };
 static float get_axis_min_red(const uint8_t idx){
     return k_axis_min_rad[idx];
@@ -492,7 +492,7 @@ static float wrap_to_pi(float rad)
 }
 static uint32_t required_valid_mask(void){
     return MASTER_AXIS_VALID_P0 | MASTER_AXIS_VALID_P1 | MASTER_AXIS_VALID_P2 |
-           MASTER_AXIS_VALID_P3 | MASTER_AXIS_VALID_P4 | MASTER_AXIS_VALID_P5;
+           MASTER_AXIS_VALID_P3 | MASTER_AXIS_VALID_P4 ;
 }
 
 static float get_axis_value(const sample_pose_rad_t* pose, const uint8_t axis_idx){
@@ -502,8 +502,8 @@ static float get_axis_value(const sample_pose_rad_t* pose, const uint8_t axis_id
         case 1: return pose->p1;
         case 2: return pose->p2;
         case 3: return pose->p3;
-        case 4: return pose->p4;
-        default: return pose->p5;
+        default: return pose->p4;
+        // default: return pose->p5;
     }
 }
 static float p1_limit_from_p3(float p3_rad)
@@ -614,14 +614,14 @@ static void make_validation_pose_through_hash_fraction(uint16_t pair_idx, sample
     float u2 = axis_hash_fraction(pair_idx, SAMPLE_VERIFY_POINT, 23U, 7U) - 0.5f;
     float u3 = axis_hash_fraction(pair_idx, SAMPLE_VERIFY_POINT, 29U, 11U) - 0.5f;
     float u4 = axis_hash_fraction(pair_idx, SAMPLE_VERIFY_POINT, 31U, 13U) - 0.5f;
-    float u5 = axis_hash_fraction(pair_idx, SAMPLE_VERIFY_POINT, 37U, 17U) - 0.5f;
+    // float u5 = axis_hash_fraction(pair_idx, SAMPLE_VERIFY_POINT, 37U, 17U) - 0.5f;
 
     pose->p0 = u0 * (get_axis_max_red(0U) - get_axis_min_red(0U)) * span_scale;
     pose->p1 = u1 * (get_axis_max_red(1U) - get_axis_min_red(1U)) * span_scale;
     pose->p2 = u2 * (get_axis_max_red(2U) - get_axis_min_red(2U)) * span_scale;
     pose->p3 = u3 * (get_axis_max_red(3U) - get_axis_min_red(3U)) * span_scale;
     pose->p4 = u4 * (get_axis_max_red(4U) - get_axis_min_red(4U)) * span_scale;
-    pose->p5 = u5 * (get_axis_max_red(5U) - get_axis_min_red(5U)) * span_scale;
+    // pose->p5 = u5 * (get_axis_max_red(5U) - get_axis_min_red(5U)) * span_scale;
 }
 static void make_broad_pose_through_hash_fraction(uint16_t pair_idx, sample_pose_rad_t* pose)
 {
@@ -633,7 +633,7 @@ static void make_broad_pose_through_hash_fraction(uint16_t pair_idx, sample_pose
     float u2 = axis_hash_fraction(idx, count, 367U,  43U);
     float u3 = axis_hash_fraction(idx, count, 509U,  59U);
     float u4 = axis_hash_fraction(idx, count, 631U,  71U);
-    float u5 = axis_hash_fraction(idx, count, 743U,  97U);
+    // float u5 = axis_hash_fraction(idx, count, 743U,  97U);
 
     pose->p0 = lerp(get_axis_min_red(0U), get_axis_max_red(0U), u0);
     pose->p3 = lerp(get_axis_min_red(3U), get_axis_max_red(3U), u3);
@@ -641,14 +641,16 @@ static void make_broad_pose_through_hash_fraction(uint16_t pair_idx, sample_pose
     pose->p1 = lerp(get_axis_min_red(1U), temp_p1_max, u1);
     pose->p2 = lerp(get_axis_min_red(2U), get_axis_max_red(2U), u2);
     pose->p4 = lerp(get_axis_min_red(4U), get_axis_max_red(4U), u4);
-    pose->p5 = lerp(get_axis_min_red(5U), get_axis_max_red(5U), u5);
+    // pose->p5 = lerp(get_axis_min_red(5U), get_axis_max_red(5U), u5);
 
     if ((idx % 35U) == 2U) pose->p1 = get_axis_min_red(1U);
     if ((idx % 35U) == 3U) pose->p1 = get_axis_max_red(1U);
     if ((idx % 40U) == 4U) pose->p3 = get_axis_min_red(3U);
     if ((idx % 40U) == 5U) pose->p3 = get_axis_max_red(3U);
-    if ((idx % 45U) == 6U) pose->p5 = get_axis_min_red(5U);
-    if ((idx % 45U) == 7U) pose->p5 = get_axis_max_red(5U);
+    if ((idx % 45U) == 6U) pose->p2 = get_axis_min_red(2U);
+    if ((idx % 45U) == 7U) pose->p2 = get_axis_max_red(2U);
+    // if ((idx % 45U) == 6U) pose->p5 = get_axis_min_red(5U);
+    // if ((idx % 45U) == 7U) pose->p5 = get_axis_max_red(5U);
 
     temp_p1_max = p1_limit_from_p3(pose->p3);
     if (pose->p1 > temp_p1_max) pose->p1 = temp_p1_max;
@@ -664,7 +666,7 @@ static bool master_gravity_sample_make_target_pose(uint16_t pair_idx, sample_pos
     pose->p3 = master_gravity_sample_clampf(pose->p3, get_axis_min_red(3U), get_axis_max_red(3U));
     pose->p1 = master_gravity_sample_clampf(pose->p1, get_axis_min_red(1U), p1_limit_from_p3(pose->p3));
     pose->p4 = master_gravity_sample_clampf(pose->p4, get_axis_min_red(4U), get_axis_max_red(4U));
-    pose->p5 = master_gravity_sample_clampf(pose->p5, get_axis_min_red(5U), get_axis_max_red(5U));
+    // pose->p5 = master_gravity_sample_clampf(pose->p5, get_axis_min_red(5U), get_axis_max_red(5U));
     return master_gravity_sample_if_pose_in_safe_range(pose);
 }
 //数据打包
@@ -764,8 +766,8 @@ static void pack_emit_meta(void)
     char* p = line;
     char* end = line + sizeof(line) - 8U;
     p = pack_append_str(p, end, (s_active_arm == MASTER_GRAVITY_SAMPLE_ARM_LEFT)
-                               ? "GRAVMC_LEFT_META,v1,axis,p0,p1,p2,p3,p4,p5,unit,rad,tau_unit,mixed,yaw_downhill_deg,"
-                               : "GRAVMC_META,v1,axis,p0,p1,p2,p3,p4,p5,unit,rad,tau_unit,mixed,yaw_downhill_deg,");
+                               ? "GRAVMC_LEFT_META,v1,axis,p0,p1,p2,p3,p4,unit,rad,tau_unit,mixed,yaw_downhill_deg,"
+                               : "GRAVMC_META,v1,axis,p0,p1,p2,p3,p4,unit,rad,tau_unit,mixed,yaw_downhill_deg,");
     p = pack_append_fixed_float(p, end, active_yaw_downhill_deg(), 6U);
     p = pack_append_str(p, end, ",slope_deg,");//坡度
     p = pack_append_fixed_float(p, end, YAW_SLOPE_RAD, 3U);
@@ -811,7 +813,7 @@ static void update_debug_feedback(void)
     g_master_gravity_sample_debug.feedback_rad[2] = feedback->p2_rad;
     g_master_gravity_sample_debug.feedback_rad[3] = feedback->p3_rad;
     g_master_gravity_sample_debug.feedback_rad[4] = feedback->p4_rad;
-    g_master_gravity_sample_debug.feedback_rad[5] = feedback->p5_rad;
+    // g_master_gravity_sample_debug.feedback_rad[5] = feedback->p5_rad;
     //todo:看看这边要不要全环绕处理，原先最末端的一个编码器是给了全环绕处理的，相信达妙，上面的都看看
     // g_master_gravity_sample_debug.feedback_rad[6] = feedback->p6_rad;
     g_master_gravity_sample_debug.active_arm = (uint8_t)s_active_arm;
@@ -830,7 +832,7 @@ static void read_feedback_rad(float out[JOINTNUM])
     out[3] = feedback->p3_rad;
     out[4] = feedback->p4_rad;
     out[5] = feedback->p5_rad;
-    out[6] = feedback->p6_rad;
+    // out[6] = feedback->p6_rad;
 }
 
 static float max_qdot_update(const float feedback_rad[JOINTNUM - 1])
@@ -884,15 +886,16 @@ static void set_target_from_pose(const sample_pose_rad_t* pose)
     s_target_rad[2] = pose->p2;
     s_target_rad[3] = pose->p3;
     s_target_rad[4] = pose->p4;
-    s_target_rad[5] = pose->p5;
-    s_target_rad[6] = s_end_effector_hold_rad;
+    s_target_rad[5] = s_end_effector_hold_rad;
+    // s_target_rad[5] = pose->p5;
+    // s_target_rad[6] = s_end_effector_hold_rad;
 
     g_master_gravity_sample_debug.target_rad[0] = pose->p0;
     g_master_gravity_sample_debug.target_rad[1] = pose->p1;
     g_master_gravity_sample_debug.target_rad[2] = pose->p2;
     g_master_gravity_sample_debug.target_rad[3] = pose->p3;
     g_master_gravity_sample_debug.target_rad[4] = pose->p4;
-    g_master_gravity_sample_debug.target_rad[5] = pose->p5;
+    // g_master_gravity_sample_debug.target_rad[5] = pose->p5;
 
 }
 static bool current_pose_safe(void)
@@ -904,7 +907,7 @@ static bool current_pose_safe(void)
         .p2 = feedback->p2_rad,
         .p3 = feedback->p3_rad,
         .p4 = feedback->p4_rad,
-        .p5 = feedback->p5_rad,
+        // .p5 = feedback->p5_rad,
     };return pose_in_physical_entry_range(&pose);
 }
 static bool start_move_to_pair(uint16_t pair_id)
@@ -987,14 +990,14 @@ static void sample_accum_add(void)
     s_sample_q_sum[3] += feedback->p3_rad;
     s_sample_q_sum[4] += feedback->p4_rad;
     s_sample_q_sum[5] += feedback->p5_rad;
-    s_sample_q_sum[6] += feedback->p6_rad;
+    // s_sample_q_sum[6] += feedback->p6_rad;
 
     s_sample_tau_sum[0] += dm_motors[MASTER_DM_P0]->message.torque;
     s_sample_tau_sum[1] += dm_motors[MASTER_DM_P1]->message.torque;
     s_sample_tau_sum[2] += dm_motors[MASTER_DM_P2]->message.torque;
     s_sample_tau_sum[3] += dm_motors[MASTER_DM_P3]->message.torque;
     s_sample_tau_sum[4] += dm_motors[MASTER_DM_P4]->message.torque;
-    s_sample_tau_sum[5] += dm_motors[MASTER_DM_P5]->message.torque;
+    // s_sample_tau_sum[5] += dm_motors[MASTER_DM_P5]->message.torque;
 
     for (uint8_t i = 0U; i < JOINTNUM; i++)
         s_sample_cmd_sum[i] += gravity_alg_identification.tau_cmd[i];
@@ -1062,9 +1065,9 @@ static void emit_sample(void)
     p = pack_append_char(p, end, ',');
     p = pack_append_fixed_float(p, end, dm_motors[MASTER_DM_P4]->message.tem_mos, 1U);
     p = pack_append_char(p, end, ',');
-    p = pack_append_fixed_float(p, end, dm_motors[MASTER_DM_P5]->message.tem_mos, 1U);
-    p = pack_append_char(p, end, ',');
-    //记录7个位置是否全有效
+    // p = pack_append_fixed_float(p, end, dm_motors[MASTER_DM_P5]->message.tem_mos, 1U);
+    // p = pack_append_char(p, end, ',');
+    //记录6个位置是否全有效
     p = pack_append_uint32(p, end, feedback->valid_mask);
     pack_uart_emit_checksum_line(line, p);
 }
@@ -1171,7 +1174,7 @@ bool master_gravity_sampling_service_2ms(void)
     s_pair_id = start_pair_id;
     s_pass_reverse = start_pass_reverse;
     s_seq = configured_start_seq();
-    s_end_effector_hold_rad = active_feedback()->p6_rad;
+    s_end_effector_hold_rad = active_feedback()->p5_rad;
     pack_emit_meta();
     s_state = MASTER_GRAVITY_STATE_ARM;
     }

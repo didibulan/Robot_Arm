@@ -18,20 +18,20 @@ static float arm_q_v[JOINTNUM] = {};
 static float arm_q_acc[JOINTNUM] = {};
 
 //位置符号调整（用于确定z输出轴方向是否跟实际电机安装方向相反）
-static const float gravity_joint_sign[JOINTNUM] = {-1.f, 1.f, 1.f, 1.f,
+static const float gravity_joint_sign[JOINTNUM] = {-1.f, 1.f, 1.f,
                                                     1.f, 1.f, 1.f, };
 static Gravity_alg_config gravity_alg_config = {
-    .kg_hold = {0.f, 1.f, 1.5f, 1.7f, 0.1f, 0.5f, 0.f},
-    .kd_hold = {0.f, 0.f, 0.02f, 0.02f, 0.01f, 0.01f, 0.f},
+    .kg_hold = {0.f, 1.f, 1.5f, 1.7f, 0.1f, 0.5f, },
+    .kd_hold = {0.f, 0.f, 0.02f, 0.02f, 0.01f, 0.01f, },
     .bias = {-9.790150745e-03f, -2.157904959e-01f, 2.175223121e-01f,
-                2.865233087e-01f, -1.180206897e-01f, 0.1f, 0.f},
-    .kp = {0.f, 0.f, 0.f, 0.f, 0.f, 0.f ,0.f},
+                2.865233087e-01f, -1.180206897e-01f, 0.1f, },
+    .kp = {0.f, 0.f, 0.f, 0.f, 0.f, 0.f, },
 };
 
 static const link_c_t_init linkInit = {
-    .offset = {0, 0.3018f, -PI/2, -PI/2, 0, 0, 0},
-    .q_min = {-3*PI/2, -PI/2,  -PI, -PI, -PI, -PI/2, -PI},
-    .q_max = {PI/2, PI/2, PI, PI, PI, PI/2, PI},
+    .offset = {0, 0.3018f, -PI/2, -PI/2, 0, 0, },
+    .q_min = {-3*PI/2, -PI/2,  -PI, -PI, -PI, -PI/2, },
+    .q_max = {PI/2, PI/2, PI, PI, PI, PI/2, },
     .mess = {
         5.558700000e-01f,
         4.127684146e-01f,
@@ -39,7 +39,6 @@ static const link_c_t_init linkInit = {
         2.453430368e-01f,
         2.979998345e-01f,
         1.236850548e-01f,
-        0.000000000e+00f,
     },
 
     .DH_form = {
@@ -51,7 +50,6 @@ static const link_c_t_init linkInit = {
         {0.0f, 0.22856f, 0.0f, -PI / 2},
         {0.0f, 0.0f, 0.0f, PI / 2},
 
-        {0.0f, 0.08549f, 0.0f, 0.0f},
     },
     .centroid = {
         {-1.558300000e-02f, 3.585100000e-03f, 5.901400000e-02f},
@@ -61,7 +59,6 @@ static const link_c_t_init linkInit = {
         {-2.120860370e-02f, 7.918556231e-03f, -6.481080899e-02f},
 
         {3.65813779051871e-06f, -0.0522002856563553f, 0.00271538190875549f},
-        {0.0f, 0.0f, 0.0f},
     },
     .inertia = {
        {8.489700000e-04f, -4.854900000e-05f, 5.183000000e-05f, -4.854900000e-05f, 9.270200000e-04f, -7.721100000e-05f, 5.183000000e-05f, -7.721100000e-05f, 3.677500000e-04f},
@@ -70,14 +67,13 @@ static const link_c_t_init linkInit = {
         {1.214700000e-04f, -1.943600000e-08f, 4.449800000e-08f, -1.943600000e-08f, 1.580200000e-04f, 2.093200000e-05f, 4.449800000e-08f, 2.093200000e-05f, 1.022200000e-04f},
         {2.657509206e-04f, 9.188406435e-09f, -9.115292564e-09f, 9.188406435e-09f, 2.774374979e-04f, 3.157428752e-05f, -9.115292564e-09f, 3.157428752e-05f, 8.732347836e-05f},
         {4.713320648e-05f, 8.712316801e-09f, 3.879732078e-08f, 8.712316801e-09f, 6.243762104e-05f, -3.943156569e-06f, 3.879732078e-08f, -3.943156569e-06f, 4.340769799e-05f},
-        {0.000000000e+00f, 0.000000000e+00f, 0.000000000e+00f, 0.000000000e+00f, 0.000000000e+00f, 0.000000000e+00f, 0.000000000e+00f, 0.000000000e+00f, 0.000000000e+00f},
     },
     .gravity = {0, 0, -9.81f},
 
-    .type = {JOINT_R,JOINT_R,JOINT_R,
-                JOINT_R,JOINT_R,JOINT_R,
-                JOINT_R},
+    .type = {JOINT_R, JOINT_R, JOINT_R,
+                JOINT_R, JOINT_R, JOINT_R, },
 };
+
 static bool Register_Gravity_alg(Gravity_alg_config* config)
 {
     if (config == NULL)

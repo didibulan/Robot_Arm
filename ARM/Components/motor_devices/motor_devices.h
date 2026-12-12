@@ -17,7 +17,7 @@
 #define MASTER_AXIS_VALID_P3 (1UL << 3)
 #define MASTER_AXIS_VALID_P4 (1UL << 4)
 #define MASTER_AXIS_VALID_P5 (1UL << 5)
-#define MASTER_AXIS_VALID_P6 (1UL << 6)
+// #define MASTER_AXIS_VALID_P6 (1UL << 6)
 
 typedef enum {
     MASTER_DM_P0 = 0,
@@ -25,7 +25,7 @@ typedef enum {
     MASTER_DM_P2,
     MASTER_DM_P3,
     MASTER_DM_P4,
-    MASTER_DM_P5,
+    // MASTER_DM_P5,
     MASTER_DM_COUNT
 } master_dm_axis_e;
 
@@ -36,7 +36,7 @@ typedef struct {
     volatile float p3_rad;
     volatile float p4_rad;
     volatile float p5_rad;
-    volatile float p6_rad;
+    // volatile float p6_rad;
     volatile uint32_t valid_mask;
     /* Current per-axis communication health, bit order p0, p1, p2, p3, p4, p5, p6 */
     volatile uint32_t communication_ok_mask;

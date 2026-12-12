@@ -237,42 +237,6 @@ DmMotorInitConfig_s arm_motor_dm_init_config[JOINTNUM] = {
         }
     },
 
-    [6] = {
-        .topic_name = "arm_motor6",
-        .type = J4310,
-        .control_mode = DM_POSITION,
-        .can_config = {
-            .fdcan_mode = CAN_STANDARD_MODE,
-            .DLC = FDCAN_DLC_BYTES_32,
-            .can_number = 1,
-            .tx_id = 0x07,
-            .rx_id = 0x17,
-        },
-        .parameters = {
-            .pos_max = 3.141593f,
-            .vel_max = 30,
-            .tor_max = 10,
-            .kd_int = 0.35f,
-            .kp_int = 12.f,
-            .kd_max = 5.0f,
-            .kp_max = 500.0f,
-        },
-        .velocity_pid_config = {
-            .kp = 0.55f,
-            .ki = 0.01f,
-            .kd = 0.0f,
-            .i_max = 3.0f,
-            .out_max = 10.0f,
-        },
-        .angle_pid_config = {
-            .kp = 4.5f,
-            .kd = 0.0f,
-            .ki = 0.0f,
-            .i_max = 3.0f,
-            .out_max = ARM_MAX_SPEED,
-            .angle_max = 0.0f,
-        }
-    },
 };
 
 static void motor_devices_motor_dm_init(void)
@@ -336,7 +300,7 @@ void motor_devices_refresh_feedback_rad_service_2ms(void)
     g_master_axis_feedback_rad.p3_rad = motor_devices_motor_dm_instance_s[3]->message.position;
     g_master_axis_feedback_rad.p4_rad = motor_devices_motor_dm_instance_s[4]->message.position;
     g_master_axis_feedback_rad.p5_rad = motor_devices_motor_dm_instance_s[5]->message.position;
-    g_master_axis_feedback_rad.p6_rad = motor_devices_motor_dm_instance_s[6]->message.position;
+    // g_master_axis_feedback_rad.p6_rad = motor_devices_motor_dm_instance_s[6]->message.position;
 
     // g_master_left_axis_feedback_rad.p0_rad = motor_devices_left_motor_dm_instance_s[0]->message.position;
     // g_master_left_axis_feedback_rad.p1_rad = motor_devices_left_motor_dm_instance_s[1]->message.position;
